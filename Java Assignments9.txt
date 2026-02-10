@@ -1,0 +1,206 @@
+
+		
+Q1)1) How are Strings stored in memory? 
+
+Ans:- In Java, String objects are stored in Heap memory.
+-String literals (like "Hello") are stored in a special area called the String Constant Pool (SCP).
+- The String Constant Pool is part of the heap memory.
+- If the same string literal is created again, Java does not create a new object. It reuses the existing object from SCP.
+- This reuse saves memory and improves performance.
+- Example:
+                  String s1 = "Java";
+                  String s2 = "Java";
+- Both refer to the same object in SCP.
+- If we use new keyword, a new object is created in heap memory (outside SCP).
+- String s3 = new String("Java");
+- Strings in Java are immutable, meaning their value cannot be changed after creation.
+- If a string is modified, a new object is created instead of changing the old one.
+- Because of immutability and SCP, Java strings are memory efficient and secure.
+
+Q2)What is an array in Java? 
+
+Ans:-An array is a collection of similar type elements.
+-All elements in an array must be of the same data type.
+- Arrays are stored in contiguous memory locations.
+- Each element is accessed using an index number.
+- Index starts from 0.
+- Arrays in Java are objects.
+- The size of an array is fixed once it is created.
+- Arrays can store primitive data types (int, char, etc.) or objects.
+- We use the length property to find array size.
+- Example:
+                int[] arr = {10, 20, 30};
+
+Q3)How do you declare and initialize an array? 
+
+Ans:- Declaration means defining the array type and name.
+-Syntax for declaration:
+                        int[] arr;
+- Initialization means allocating memory to the array.
+- Syntax for initialization:
+                    arr = new int[5];
+- We can declare and initialize together:
+                   int[] arr = new int[5];
+- We can also directly assign values:
+                   int[] arr = {1, 2, 3, 4};
+- When initialized with new, default values are assigned (0 for int, null for objects).
+- Array size must be specified during initialization.
+- Once size is fixed, it cannot be changed.
+- Elements are accessed using index:
+               arr[0] = 10;
+
+Q4) What are jagged arrays? 
+
+Ans:- A jagged array is an array of arrays.
+-In jagged arrays, each row can have different number of columns.
+- It is also called a ragged array.
+- It is useful when data size is not equal in each row.
+- Declaration example:
+                   int[][] arr = new int[3][];
+- Each row is initialized separately.
+- Example:
+                  arr[0] = new int[2];
+                  arr[1] = new int[4];
+                  arr[2] = new int[3];
+- Memory is allocated separately for each row.
+- Jagged arrays save memory when rows have different sizes.
+- It is commonly used in matrix-like structures with unequal row sizes.
+
+Q5)What is ArrayIndexOutOfBoundsException? 
+
+Ans:-It is a runtime exception in Java.
+- It occurs when we access an invalid array index.
+- Valid index range is from 0 to array.length - 1.
+- If index is negative, exception occurs.
+- If index is greater than array size, exception occurs.
+- Example:
+                int[] arr = new int[3];
+                arr[3] = 10;   // Exception
+- This exception belongs to java.lang package.
+- It is an unchecked exception (no need to handle at compile time).
+- To avoid it, always check index within bounds.
+- Example of safe access:
+                    if (i >= 0 && i < arr.length) {
+                        System.out.println(arr[i]);
+                     }
+
+
+		PART-B PRACTICLE QUESTIONS
+
+Q1)1) Write a program to count even and odd numbers in an array
+Ans:-
+public class CountEvenOdd {
+    public static void main(String[] args) {
+        int[] arr = {10, 15, 20, 25, 30};
+        
+        int evenCount = 0;
+        int oddCount = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] % 2 == 0) {
+                evenCount++;
+            } else {
+                oddCount++;
+            }
+        }
+
+        System.out.println("Even numbers: " + evenCount);
+        System.out.println("Odd numbers: " + oddCount);
+    }
+}
+
+
+2) Write a program to copy all elements of one array to another
+
+Ans:-
+public class CopyArray {
+    public static void main(String[] args) {
+        int[] arr1 = {1, 2, 3, 4, 5};
+        int[] arr2 = new int[arr1.length];
+
+        for (int i = 0; i < arr1.length; i++) {
+            arr2[i] = arr1[i];
+        }
+
+        System.out.println("Copied array elements:");
+        for (int i = 0; i < arr2.length; i++) {
+            System.out.print(arr2[i] + " ");
+        }
+    }
+}
+
+
+
+3) Write a program to search an element in an array
+
+Ans:-
+public class SearchElement {
+    public static void main(String[] args) {
+        int[] arr = {5, 10, 15, 20, 25};
+        int search = 15;
+        boolean found = false;
+
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] == search) {
+                found = true;
+                break;
+            }
+        }
+
+        if (found) {
+            System.out.println("Element found in array");
+        } else {
+            System.out.println("Element not found");
+        }
+    }
+}
+
+
+
+4) Write a program to merge two arrays
+
+Ans:-
+public class MergeArrays {
+    public static void main(String[] args) {
+        int[] arr1 = {1, 2, 3};
+        int[] arr2 = {4, 5, 6};
+
+        int[] merged = new int[arr1.length + arr2.length];
+
+        for (int i = 0; i < arr1.length; i++) {
+            merged[i] = arr1[i];
+        }
+        for (int i = 0; i < arr2.length; i++) {
+            merged[arr1.length + i] = arr2[i];
+        }
+        System.out.println("Merged array:");
+        for (int i = 0; i < merged.length; i++) {
+            System.out.print(merged[i] + " ");
+        }
+    }
+}
+
+
+
+5) Write a program to remove duplicate elements from an array
+
+Ans:-
+public class RemoveDuplicates {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 2, 3, 4, 4, 5};
+        int n = arr.length;
+        System.out.println("Array after removing duplicates:");
+        for (int i = 0; i < n; i++) {
+            boolean isDuplicate = false;
+            for (int j = 0; j < i; j++) {
+                if (arr[i] == arr[j]) {
+                    isDuplicate = true;
+                    break;
+                }
+            }
+            if (!isDuplicate) {
+                System.out.print(arr[i] + " ");
+            }
+        }
+    }
+}
